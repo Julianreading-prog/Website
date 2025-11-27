@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vanta – Build Your Winning Revenue Engine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-alt: #13182a;
+      --accent: #4fd1c5;
+      --accent-soft: rgba(79, 209, 197, 0.08);
+      --text: #f7fafc;
+      --muted: #a0aec0;
+      --card: #151a2e;
+      --border: #2d3748;
+      --danger: #f56565;
+      --radius-lg: 14px;
+      --radius-xl: 24px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.35);
+      --max-width: 1040px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #1a223a 0, #050711 50%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      max-width: var(--max-width);
+      padding: 24px 20px 80px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 0 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      border: 1px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      background: linear-gradient(145deg, #1a202c, #111827);
+      color: var(--accent);
+    }
+
+    .logo-text {
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      font-size: 13px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    nav a {
+      color: var(--muted);
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease-out;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #63b3ed);
+      color: #0b1020;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.03);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+      gap: 32px;
+      padding: 20px 0 40px;
+    }
+
+    .hero-heading {
+      font-size: clamp(2.2rem, 4vw, 2.9rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 520px;
+      margin-bottom: 20px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .pill-accent {
+      border-color: transparent;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .hero-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hero-right {
+      background: radial-gradient(circle at top left, #2a4365 0, #0b1020 55%);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-soft);
+      font-size: 13px;
+    }
+
+    .hero-right h3 {
+      margin-top: 0;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .stat {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(11, 16, 32, 0.9);
+      border: 1px solid var(--border);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-weight: 600;
+      font-size: 16px;
+      margin-top: 2px;
+    }
+
+    .tagline {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px dashed rgba(255, 255, 255, 0.05);
+      padding-top: 10px;
+    }
+
+    /* Sections */
+    section {
+      padding: 26px 0;
+      border-top: 1px solid rgba(45, 55, 72, 0.7);
+    }
+
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 21px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 14px 14px 16px;
+      font-size: 13px;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      border-radius: 999px;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    ul {
+      padding-left: 18px;
+      margin: 0;
+    }
+
+    li {
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+
+    .quote {
+      border-left: 3px solid var(--accent);
+      padding-left: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid rgba(45, 55, 72, 0.7);
+      padding: 10px 0;
+    }
+
+    .faq-q {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .faq-a {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    footer {
+      padding-top: 26px;
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px solid rgba(45, 55, 72, 0.7);
+      margin-top: 20px;
+    }
+
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="logo">
+        <div class="logo-badge">V</div>
+        <div>
+          <div class="logo-text">Vanta</div>
+          <div style="font-size: 11px; color: var(--muted);">
+            The Winning Engine
+          </div>
+        </div>
+      </div>
+      <nav>
+        <a href="#problem">Why Startups Stall</a>
+        <a href="#ace">ACE Framework</a>
+        <a href="#offers">How We Work</a>
+        <a href="#faq">FAQ</a>
+        <a href="#cta" class="btn btn-primary">Book a Strategy Call</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="hero-badges">
+          <span class="pill pill-accent">For B2B Tech Founders</span>
+          <span class="pill">ADVANCE • CONTROL • EXECUTE</span>
+        </div>
+        <h1 class="hero-heading">
+          Turn Your Product Into a Predictable Revenue Engine
+        </h1>
+        <p class="hero-sub">
+          Vanta helps tech founders install a structured sales system – so you
+          stop guessing, start forecasting, and scale revenue with confidence.
+        </p>
+        <div class="hero-cta">
+          <a href="#cta" class="btn btn-primary">Book a Strategy Call</a>
+          <a href="#ace" class="btn btn-ghost">Explore the ACE Framework</a>
+        </div>
+        <div class="hero-note">
+          No scripts. No hacks. Just a repeatable system for clarity,
+          control, and execution.
+        </div>
+      </div>
+
+      <aside class="hero-right">
+        <h3>Your Current Reality</h3>
+        <p>
+          Great product. Some customers. But revenue still feels random and
+          founder-dependent.
+        </p>
+        <div class="stat-row">
+          <div class="stat">
+            <div class="stat-label">Today</div>
+            <div class="stat-value">Random Wins</div>
+            <div class="stat-label">Unclear ICP, ad hoc selling</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">With Vanta</div>
+            <div class="stat-value">Repeatable</div>
+            <div class="stat-label">Engineered sales system &amp; forecast</div>
+          </div>
+        </div>
+        <div class="tagline">
+          We treat sales like engineering: systems, data, and continuous
+          improvement – not hope and heroics.
+        </div>
+      </aside>
+    </section>
+
+    <!-- PROBLEM -->
+    <section id="problem">
+      <div class="section-label">The Problem</div>
+      <div class="section-title">Why Great Startups Still Miss Revenue Targets</div>
+      <p class="section-sub">
+        Most tech startups don’t fail because of product – they fail because they
+        never build the engine that turns product into predictable, repeatable
+        revenue.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Product-First, Not GTM-First</h3>
+          <p>
+            Brilliant engineering isn’t enough. Without a clear Ideal Customer
+            Profile, resonant messaging, and a repeatable outbound engine, wins
+            feel random and investors see chaos, not a system.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Founder-Led Selling Doesn’t Scale</h3>
+          <p>
+            Founders can sell. But when the first AE arrives, everything breaks –
+            not because the hire is bad, but because there’s no process, no
+            pipeline architecture, and no shared playbook.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Sales Treated as Art, Not System</h3>
+          <p>
+            Hope, charisma and luck aren’t a strategy. High-performing companies
+            define stages, exit criteria, and forecasting discipline – they run
+            sales like engineering.
+          </p>
+        </div>
+        <div class="card">
+          <h3>No Numbers, No Feedback Loop</h3>
+          <p>
+            Ask most early-stage teams for win rate, cycle length or where deals
+            die – they can’t answer. If you can’t measure it, you can’t coach it,
+            and you can’t scale it.
+          </p>
+        </div>
+      </div>
+
+      <div class="quote">
+        “Startups don’t die because the tech is bad – they die because they never
+        build the system that turns product into revenue. We fix that.”
+      </div>
+    </section>
+
+    <!-- ACE FRAMEWORK -->
+    <section id="ace">
+      <div class="section-label">Our Method</div>
+      <div class="section-title">The ACE Framework: ADVANCE · CONTROL · EXECUTE</div>
+      <p class="section-sub">
+        The Vanta Sales Mastery system turns chaos into clarity using three
+        progressive modules designed to build, run, and scale a predictable
+        revenue engine.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>ADVANCE – Build Clarity & Demand</h3>
+          <p>
+            Define your “Unfair ICP”, craft personas that actually sell, and
+            architect outbound systems that create consistent pipeline instead of
+            random opportunities.
+          </p>
+          <ul>
+            <li>Unfair ICP &amp; Anti-ICP</li>
+            <li>Trigger events &amp; buying windows</li>
+            <li>Core market story &amp; messaging</li>
+            <li>Outbound architecture &amp; cadences</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>CONTROL – Run Predictable Sales Cycles</h3>
+          <p>
+            Replace one-off heroics with structured discovery, qualification and
+            multi-threaded deal strategy that make outcomes predictable.
+          </p>
+          <ul>
+            <li>Discovery frameworks &amp; power questions</li>
+            <li>Hybrid MEDDIC / CHAMP qualification</li>
+            <li>Buying committee mapping &amp; champions</li>
+            <li>Story-first demos &amp; objection handling</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>EXECUTE – Scale the Revenue Machine</h3>
+          <p>
+            Turn your CRM into an operating system, enforce stage exit criteria,
+            and build a forecast you can defend to your board.
+          </p>
+          <ul>
+            <li>Pipeline architecture &amp; risk flags</li>
+            <li>Commit / Best / Pipeline forecasting</li>
+            <li>Win/loss analysis &amp; metrics that matter</li>
+            <li>Playbook and coaching systems</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUTCOMES -->
+    <section>
+      <div class="section-label">Outcomes</div>
+      <div class="section-title">What Changes When You Install the Engine</div>
+
+      <div class="grid-4 grid-2">
+        <div class="card">
+          <h3>Predictable Revenue</h3>
+          <p>
+            Clear pipeline coverage, stage-by-stage conversion, and forecasts you
+            can stand behind with investors and your board.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Scalable Sales Team</h3>
+          <p>
+            New hires ramp on a living playbook – not tribal knowledge – and
+            managers coach to a shared system, not personal style.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Shorter Sales Cycles</h3>
+          <p>
+            Structured discovery and qualification keep your team focused on
+            winnable deals, not noise, reducing slip and stagnation.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Founder Leverage</h3>
+          <p>
+            You move from “chief closer” to “chief system builder” – the engine
+            runs without you on every call.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ICP / WHO IT'S FOR -->
+    <section>
+      <div class="section-label">Who We Help</div>
+      <div class="section-title">Is Vanta a Fit for You?</div>
+      <p class="section-sub">
+        Vanta is designed for teams that are serious about turning sales into a
+        disciplined, measurable system – not another inspirational workshop.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Best Fit</h3>
+          <ul>
+            <li>B2B tech / SaaS startups (Seed to Series C)</li>
+            <li>Founder-led sales teams hiring or scaling AEs</li>
+            <li>Some pipeline and wins, but no repeatable process</li>
+            <li>Pressure from board or investors to make revenue predictable</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Not a Fit</h3>
+          <p>
+            If you’re looking for a magic script or growth hack, we’re not it.
+            Vanta is built for leaders ready to design and run a real system,
+            with accountability and iteration.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFFERS -->
+    <section id="offers">
+      <div class="section-label">Engagements</div>
+      <div class="section-title">How We Work Together</div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>ACE Sprint</h3>
+          <p>
+            A 4–6 week intensive to design and install your core ACE engine:
+            Unfair ICP, outbound architecture, pipeline stages, and forecast
+            rhythm.
+          </p>
+          <div class="chip-row">
+            <span class="chip">Founders</span>
+            <span class="chip">Early Sales Teams</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Playbook Build &amp; Enablement</h3>
+          <p>
+            We co-build your sales playbook, then run training and live deal
+            coaching so it becomes a daily operating system, not another PDF.
+          </p>
+          <div class="chip-row">
+            <span class="chip">Playbook</span>
+            <span class="chip">Training</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Ongoing Advisory &amp; RevOps</h3>
+          <p>
+            Monthly advisory to refine metrics, tune your CRM, sharpen
+            forecasting, and coach your leaders as you scale complexity and
+            headcount.
+          </p>
+          <div class="chip-row">
+            <span class="chip">RevOps</span>
+            <span class="chip">Leadership Coaching</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="section-sub">
+        Every engagement starts with a strategy call to understand your current
+        system, biggest leaks, and revenue goals.
+      </p>
+      <a href="#cta" class="btn btn-primary">Book a Strategy Call</a>
+    </section>
+
+    <!-- PROOF -->
+    <section>
+      <div class="section-label">Proof</div>
+      <div class="section-title">Why Teams Trust the Vanta System</div>
+      <p class="section-sub">
+        The Vanta Sales Mastery framework is built as a working playbook – not a
+        one-off training. It’s structured so founders, leaders, and reps can
+        turn principles into daily discipline.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>A Complete System</h3>
+          <p>
+            ADVANCE, CONTROL, EXECUTE covers the full funnel – from ICP and
+            message to qualification, forecasting, and coaching – in a modular
+            way you can implement step by step.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Built for Real Teams</h3>
+          <p>
+            Each play follows a simple structure: Purpose, Framework, How to
+            Apply, Common Mistakes, and Key Takeaway – making it easy to train,
+            coach, and iterate with your team.
+          </p>
+        </div>
+      </div>
+
+      <div class="quote">
+        “Sales mastery isn’t achieved through talent alone – it’s built through
+        systems, reflection, and refinement. Vanta gives you that system.”
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="section-label">Questions</div>
+      <div class="section-title">Frequently Asked</div>
+
+      <div class="faq-item">
+        <div class="faq-q">Are you a trainer or a fractional CRO?</div>
+        <div class="faq-a">
+          We’re system builders. We design and install your ACE revenue engine,
+          which includes training, but also process, CRM structure, and
+          leadership rhythm.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">What stage should we be at before working with you?</div>
+        <div class="faq-a">
+          Most clients are Seed to Series C, have some customer traction, and
+          want to evolve from founder-led selling to a repeatable, team-led
+          system.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">How quickly will we see impact?</div>
+        <div class="faq-a">
+          In the first 4–6 weeks, you’ll see clearer qualification, better
+          discovery, and cleaner pipeline visibility. Over the following
+          quarters, this compounds into shorter cycles and more predictable
+          revenue.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Can you work with our existing sales team?</div>
+        <div class="faq-a">
+          Yes. We integrate with your existing team, managers, and tools to
+          avoid disruption and make the new system feel like an upgrade, not an
+          overhaul.
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section id="cta">
+      <div class="section-label">Next Step</div>
+      <div class="section-title">Ready to Build Your Winning Engine?</div>
+      <p class="section-sub">
+        Book a 30–45 minute strategy session. We’ll map your current sales
+        system, identify the biggest leaks, and show you how ACE can turn your
+        product into a predictable revenue engine.
+      </p>
+      <div class="hero-cta">
+        <a href="mailto:founder@yourdomain.com" class="btn btn-primary">
+          Book a Strategy Call
+        </a>
+        <a href="#" class="btn btn-ghost">
+          Download ACE Playbook Overview
+        </a>
+      </div>
+      <div class="hero-note">
+        No pressure, no hard sell – just clarity on what it would take to build
+        the engine you need.
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Vanta. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
